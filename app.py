@@ -1,8 +1,9 @@
+import pyxel
 from app_protocol import AppProtocol
 from state.game_state import GameStateType
 from state.state_intro import IntroState
 from state.state_title import TitleState
-import pyxel
+from state.state_char_select import CharSelectState
 
 class App(AppProtocol):
 
@@ -12,7 +13,8 @@ class App(AppProtocol):
 
         self.states = {
             GameStateType.INTRO: IntroState(self),
-            GameStateType.TITLE: TitleState(self)
+            GameStateType.TITLE: TitleState(self),
+            GameStateType.CHAR_SELECT: CharSelectState(self),
         }
         self.state = GameStateType.INTRO
 

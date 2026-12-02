@@ -2,12 +2,14 @@ from state.game_state import GameState, GameStateType
 from app_protocol import AppProtocol
 import pyxel
 from typing import Callable
+from enum import Enum, auto
 
 class TitleState(GameState):
 
     def __init__(self, app: AppProtocol):
         self.app = app
         self.show_selection = False
+        self.selection = TitleOptions.START
         self.animator = TitleStateAnimator(
             duration = 3,
             on_finished = self._on_finish_animation
@@ -17,7 +19,13 @@ class TitleState(GameState):
     def update(self):
         if not self.animator.finished:
             self.animator.update()
-
+            return
+        if pyxel.btnp(pyxel.KEY_DOWN) or pyxel.btnp(pyxel.KEY_UP):
+            self._cycle_selection()
+        if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_X) or pyxel.btnp(pyxel.KEY_Z):
+            if self.selection == TitleOptions.START:
+                self.app.change_state(GameStateType.CHAR_SELECT)
+            
     def draw(self):
         pyxel.blt(
             0, self.animator.y,
@@ -27,9 +35,30 @@ class TitleState(GameState):
         )
         if self.show_selection:
             self.box.draw()
+            pyxel.text(52, 56, 'START', 7)
+            pyxel.text(48, 72, 'OPTIONS', 7)
+            self._draw_selection()
 
     def _on_finish_animation(self):
         self.show_selection = True
+
+    def _cycle_selection(self):
+        match self.selection:
+            case TitleOptions.START:
+                self.selection = TitleOptions.OPTIONS
+            case TitleOptions.OPTIONS:
+                self.selection = TitleOptions.START
+
+    def _draw_selection(self):
+        match self.selection:
+            case TitleOptions.START:
+                pyxel.blt(36, 56, 0, 0, 24, 8, 8, 0)
+            case TitleOptions.OPTIONS:
+                pyxel.blt(36, 72, 0, 0, 24, 8, 8, 0)
+
+class TitleOptions(Enum):
+    START = auto()
+    OPTIONS = auto()
 
 class TitleStateAnimator:
 
@@ -88,8 +117,6 @@ class TitleBox:
     def draw(self):
         for sprite in self.box:
             sprite.draw()
-        pyxel.text(52, 56, 'START', 7)
-        pyxel.text(48, 72, 'OPTIONS', 7)
 
 class WindowEdge:
     def __init__(self, x: int, y: int, rotation: int):
