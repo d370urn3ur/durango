@@ -4,6 +4,7 @@ from state.game_state import GameStateType
 from state.state_intro import IntroState
 from state.state_title import TitleState
 from state.state_char_select import CharSelectState
+from state.state_play import PlayState
 
 class App(AppProtocol):
 
@@ -15,6 +16,7 @@ class App(AppProtocol):
             GameStateType.INTRO: IntroState(self),
             GameStateType.TITLE: TitleState(self),
             GameStateType.CHAR_SELECT: CharSelectState(self),
+            GameStateType.PLAY: PlayState(self),
         }
         self.state = GameStateType.INTRO
 

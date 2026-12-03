@@ -5,6 +5,7 @@ class GameStateType(Enum):
     INTRO = auto()
     TITLE = auto()
     CHAR_SELECT = auto()
+    PLAY = auto()
 
 class GameState(Protocol):
 

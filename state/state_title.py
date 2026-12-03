@@ -24,7 +24,8 @@ class TitleState(GameState):
             self._cycle_selection()
         if pyxel.btnp(pyxel.KEY_RETURN) or pyxel.btnp(pyxel.KEY_X) or pyxel.btnp(pyxel.KEY_Z):
             if self.selection == TitleOptions.START:
-                self.app.change_state(GameStateType.CHAR_SELECT)
+                self.app.change_state(GameStateType.PLAY)
+                # self.app.change_state(GameStateType.CHAR_SELECT)
             
     def draw(self):
         pyxel.blt(
